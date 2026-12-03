@@ -492,6 +492,16 @@ img{max-width:100%;display:block}
   width:7px;height:7px;border-radius:50%;
   background:var(--cinnabar);flex-shrink:0;
 }
+.intern-award-gallery{
+  display:flex;align-items:flex-start;gap:12px;margin-top:14px;flex-wrap:wrap;
+}
+.intern-photo.intern-award-photo{
+  width:clamp(100px,13vw,165px);height:clamp(140px,18.2vw,231px);
+  max-width:calc((100% - 12px)/2);object-fit:contain;margin:0;
+}
+.intern-photo.intern-award-photo.intern-proof-photo{
+  height:auto;max-width:100%;object-fit:contain;
+}
 /* 项目经历 · 我能为你做什么（能力落点） */
 .proj-cap{
   margin-top:22px;padding:18px 20px 16px;
@@ -2095,11 +2105,59 @@ section, .section, .hero3d, main, .footer {
 }
 </style>
 
+<style id="profile-tags-global">
+/* 全站标签统一采用个人档案的暖白描边样式 */
+.ptag,
+.badge-line,
+.badge-dark,
+.chip,
+.proj-stack span,
+.intern-tag,
+.hobby-tags span,
+#profile .badge-line,
+#profile .badge-dark,
+#profile .chip{
+  display:inline-flex !important;align-items:center !important;gap:10px !important;
+  box-sizing:border-box !important;
+  border:1px solid rgba(77,71,66,.5) !important;border-radius:999px !important;
+  padding:11px 20px !important;background:rgba(248,247,242,.85) !important;
+  color:#4d4742 !important;
+  font-family:"LXGW WenKai","STKaiti","KaiTi","KaiTi_GB2312","华文楷体","楷体",serif !important;
+  font-size:14.5px !important;font-weight:700 !important;letter-spacing:.03em !important;
+  line-height:1.4 !important;
+  transition:border-color .3s ease,background .3s ease,color .3s ease,transform .3s ease,box-shadow .3s ease !important;
+}
+.ptag:hover,
+.badge-line:hover,
+.badge-dark:hover,
+.chip:hover,
+.proj-stack span:hover,
+.intern-tag:hover,
+.hobby-tags span:hover,
+#profile .badge-line:hover,
+#profile .badge-dark:hover,
+#profile .chip:hover{
+  border-color:rgba(164,93,67,.6) !important;background:#fff !important;color:#4d4742 !important;
+  transform:translateY(-2px) !important;box-shadow:0 6px 16px rgba(77,71,66,.22) !important;
+}
+</style>
+<style id="site-all-text-black">
+/* 全站文字统一为纯黑 */
+body,
+body *:not(#__codex_black_text_a):not(#__codex_black_text_b),
+body *:not(#__codex_black_text_a):not(#__codex_black_text_b)::before,
+body *:not(#__codex_black_text_a):not(#__codex_black_text_b)::after,
+body *:not(#__codex_black_text_a):not(#__codex_black_text_b)::placeholder,
+body *:not(#__codex_black_text_a):not(#__codex_black_text_b)::marker,
+body *:not(#__codex_black_text_a):not(#__codex_black_text_b)::selection{
+  color:#000 !important;
+  -webkit-text-fill-color:#000 !important;
+}
+</style>
 </head>
 <body>
 <!-- 全页水波交互背景 -->
 <canvas aria-hidden="true" id="water"></canvas>
-<canvas aria-hidden="true" id="waterFallback"></canvas>
 <div aria-hidden="true" class="ink-scene"></div>
 
 <!-- 左侧 25vw 竖线 + 滚动珠 -->
@@ -2258,32 +2316,39 @@ section, .section, .hero3d, main, .footer {
 <div class="intern-node">
 <span class="intern-dot"></span>
 <div class="intern-time">2026.07 — 至今</div>
-<div class="intern-title">校园渠道运营实习生</div>
+<div class="intern-title">新媒体营销实习生</div>
 <div class="intern-org">四川华予星辰科技有限公司</div>
 <div class="intern-body">
-<p>线上获客与推广：负责校园渠道的线上引流与产品推广，累计完成 6 次广告发布及 2 次新媒体内容宣发，积累了私域流量的实操经验。</p>
-<p>客户沟通与话术实战：执行标准化销售话术，独立完成从添加客户、需求挖掘到异议处理的全链路沟通。</p>
-<p>高压环境下的韧性：在真实的高竞争商业环境中，直面高频次的客户拒绝。通过不断复盘沟通话术，锻炼了极强的心理承受能力和目标导向意识。</p>
+<p>抖音渠道获客：负责在抖音平台进行目标客群的挖掘与主动触达，通过高效沟通完成公域流量向私域客户的初步积累。</p>
+<p>线上沟通转化：独立开展线上产品推介，准确了解客户需求并耐心解答疑问，熟练运用沟通技巧推进业务意向达成。</p>
+<p>抗压与复盘迭代：具备良好的心理韧性，在真实商业环境中直面高频的客户反馈，通过持续总结沟通经验，不断优化推销策略。</p>
 </div>
-<img class="intern-photo" src="xc.jpg" alt="实践经历现场照片">
+
 <div class="intern-tags">
-<span class="intern-tag"><i></i>运营 // 线上引流 · 新媒体宣发</span>
-<span class="intern-tag"><i></i>软素质 // 沟通 · 抗压耐磨</span>
+<span class="intern-tag"><i></i>获客 // 抖音拓展 · 私域积累</span>
+<span class="intern-tag"><i></i>转化 // 线上沟通 · 复盘迭代</span>
+</div>
+<div class="intern-award-gallery intern-proof-gallery">
+<img class="intern-photo intern-award-photo intern-proof-photo" src="xc.jpg" alt="新媒体营销实习证明">
 </div>
 </div>
 <div class="intern-node">
 <span class="intern-dot"></span>
 <div class="intern-time">2026.09</div>
-<div class="intern-title">RST 竞赛训练营</div>
-<div class="intern-org">入营选拔</div>
+<div class="intern-title">RST 先进机器人及仿真技术大赛</div>
+<div class="intern-org">水中机器鱼障碍竞速</div>
 <div class="intern-body">
-<p>独立完成个人网站与小游戏开发附加题，凭作品入围选拔。</p>
-<p>全程主导多模型协同开发，深度调配 DeepSeek、Codex、Trae 等前沿 AI 工具，跑通了从需求拆解到线上部署的完整链路，在小组和社区交流中实践 AI 应用开发与工程交付流程，提前积累竞赛实战经验。</p>
+<p>负责水中机器鱼障碍竞速赛道，独立完成逻辑代码编写与参数调试，斩获吉林赛区一等奖、国赛二等奖。</p>
+<p>借助 AI 工具辅助代码排错，迭代竞速策略。</p>
 </div>
 <div class="intern-tags">
-<span class="intern-tag"><i></i>竞赛 // 实战 · 选拔</span>
-<span class="intern-tag"><i></i>AI // 辅助开发 · 工程交付</span>
-<span class="intern-tag"><i></i>协作 // 小组 · 社区</span>
+<span class="intern-tag"><i></i>机器鱼仿真</span>
+<span class="intern-tag"><i></i>代码开发</span>
+<span class="intern-tag"><i></i>策略调试</span>
+</div>
+<div class="intern-award-gallery">
+<img class="intern-photo intern-award-photo" src="rst-national-second-prize.png" alt="RST 国赛二等奖获奖证书">
+<img class="intern-photo intern-award-photo" src="rst-jilin-first-prize.jpg" alt="RST 吉林赛区一等奖获奖证书">
 </div>
 </div>
 </div></div></section>
@@ -2373,11 +2438,11 @@ section, .section, .hero3d, main, .footer {
      10 CONTACT
      ============================================================ -->
 <section class="section" id="contact"><div class="section-left-label reveal"><span class="section-cn-num">捌</span><span class="section-cn-name">联系方式</span></div><div class="section-right-content"><p class="sec-desc reveal d1">期待与你建立联系，合作探讨、技术学习、同好分享都欢迎。</p><p class="contact-intro reveal d1">如果你也热爱动画、游戏开发、数字艺术或 AI 创意应用，欢迎随时与我交流。点击微信 / QQ 卡片弹出二维码扫描添加，电话 / 邮箱一点直达。</p><div class="contact-grid reveal d2">
-<button class="contact-tile" data-qr="wx.jpg" data-qrname="微信">
+<button class="contact-tile" data-qr="vq/wx.jpg" data-qrname="微信">
 <span class="c-ico"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M9.5 4C5.36 4 2 6.9 2 10.48c0 1.96 1 3.7 2.58 4.84l-.72 2.2 2.6-1.3c.64.18 1.32.28 2.04.28.22 0 .44-.01.65-.03A6.2 6.2 0 0 1 8.8 14.4c0-3.42 3.14-6.2 7-6.2.26 0 .52.01.78.04C15.83 5.8 12.88 4 9.5 4z"></path><path d="M17.9 9.2c-3.04 0-5.5 2.12-5.5 4.73 0 2.6 2.46 4.73 5.5 4.73.6 0 1.18-.08 1.72-.22l2.1 1.1-.58-1.8c1.28-.93 2.08-2.34 2.08-3.81 0-2.61-2.46-4.73-5.5-4.73z"></path></svg></span>
 <span class="c-name">WECHAT</span><span class="c-val">w872926710</span>
 </button>
-<button class="contact-tile" data-qr="qq.jpg" data-qrname="QQ">
+<button class="contact-tile" data-qr="vq/qq.jpg" data-qrname="QQ">
 <span class="c-ico"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M12 3c-3.3 0-6 1.8-6 4 0 .4.06.8.18 1.2C4.7 8.9 3.4 9.9 2.7 11.2 2.2 12.2 2 13.3 2 14.4 2 17 3.9 18.7 6.2 18.7c.8 0 1.6-.2 2.3-.5.5.1 1 .2 1.5.2l-.6 2.1h5.2l-.6-2.1c.5 0 1-.1 1.5-.2.7.3 1.5.5 2.3.5 2.3 0 4.2-1.7 4.2-3.9 0-1.5-.4-2.9-1.6-3.9-.7-1.2-2-2.2-3.5-2.7.12-.4.18-.8.18-1.2 0-2.2-2.7-4-6-4z"></path></svg></span>
 <span class="c-name">QQ</span><span class="c-val">548 941 819</span>
 </button>
@@ -2485,18 +2550,18 @@ section, .section, .hero3d, main, .footer {
      五、证书数据与渲染
      ============================================================ */
   var certs = [
-    { title:"高级人工智能训练师（进阶）· 阿里云达摩院", img:"cert1-c.jpg" },
-    { title:"科大讯飞 · 微调工程师", img:"cert2.png" },
-    { title:"Agent 工程师 · 蚂蚁集团 × Datawhale", img:"cert3.png" },
-    { title:"大模型开发工程师 · 浪潮信息 × Datawhale", img:"cert4.png" },
-    { title:"阿里云 · 人工智能设计（进阶）", img:"cert5.png" },
-    { title:"科大讯飞 · Prompt 工程师", img:"cert6.jpg" },
-    { title:"AI + 编程能力认证 · Datawhale × MarsCode", img:"cert7.png" },
-    { title:"Prompt 工程师 · Datawhale × 讯飞星火", img:"cert8.png" },
-    { title:"Fine-tuning 工程师 · 科大讯飞星辰 × Datawhale", img:"cert9.png" },
-    { title:"AI 技能认证", img:"cert10.png" },
-    { title:"AI 技能认证", img:"cert11.png" },
-    { title:"AI 技能认证", img:"cert12.png" }
+    { title:"高级人工智能训练师（进阶）· 阿里云达摩院", img:"证书/cert1-c.jpg" },
+    { title:"科大讯飞 · 微调工程师", img:"证书/cert2.png" },
+    { title:"Agent 工程师 · 蚂蚁集团 × Datawhale", img:"证书/cert3.png" },
+    { title:"大模型开发工程师 · 浪潮信息 × Datawhale", img:"证书/cert4.png" },
+    { title:"阿里云 · 人工智能设计（进阶）", img:"证书/cert5.png" },
+    { title:"科大讯飞 · Prompt 工程师", img:"证书/cert6.jpg" },
+    { title:"AI + 编程能力认证 · Datawhale × MarsCode", img:"证书/cert7.png" },
+    { title:"Prompt 工程师 · Datawhale × 讯飞星火", img:"证书/cert8.png" },
+    { title:"Fine-tuning 工程师 · 科大讯飞星辰 × Datawhale", img:"证书/cert9.png" },
+    { title:"AI 技能认证", img:"证书/cert10.png" },
+    { title:"AI 技能认证", img:"证书/cert11.png" },
+    { title:"AI 技能认证", img:"证书/cert12.png" }
   ];
 
   /* 证书画廊：电脑端 4 列 / 手机端 2 列，点击任意一张进入大图 */
@@ -2751,44 +2816,16 @@ section, .section, .hero3d, main, .footer {
 @media(max-width:620px){.project-demo-cta{min-height:46px;padding:0 22px}}
 </style>
 
-<script>
-(function(){
-  var started=false;
-  window.__activateWaterFallback=function(error){
-    var photo=document.querySelector('.ink-scene'),glCanvas=document.getElementById('water'),canvas=document.getElementById('waterFallback');
-    if(photo)photo.style.visibility='visible';
-    if(glCanvas)glCanvas.style.display='none';
-    if(!canvas)return;
-    var ctx=canvas.getContext('2d');if(!ctx)return;
-    canvas.style.display='block';
-    if(error)console.warn('3D水波不可用，已切换到兼容交互层。',error);
-    if(started)return;started=true;
-    var dpr=1,w=0,h=0,last=null,ripples=[];
-    function resize(){dpr=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);}
-    function ripple(x,y,strength){ripples.push({x:x,y:y,t:performance.now(),strength:strength||1});if(ripples.length>24)ripples.shift();}
-    function point(e){var x=e.clientX,y=e.clientY;if(last){var dx=x-last.x,dy=y-last.y,dist=Math.hypot(dx,dy);if(dist>10)ripple(x,y,Math.min(1.8,0.65+dist/90));}last={x:x,y:y};}
-    window.addEventListener('pointermove',point,{passive:true});
-    window.addEventListener('pointerdown',function(e){last={x:e.clientX,y:e.clientY};ripple(e.clientX,e.clientY,1.2);},{passive:true});
-    window.addEventListener('pointerup',function(){last=null;},{passive:true});
-    window.addEventListener('blur',function(){last=null;},{passive:true});
-    window.addEventListener('resize',resize,{passive:true});resize();
-    function draw(now){ctx.clearRect(0,0,w,h);ripples=ripples.filter(function(r){return now-r.t<1700;});ripples.forEach(function(r){var age=(now-r.t)/1000,fade=Math.max(0,1-age/1.7),radius=age*190*r.strength;for(var ring=0;ring<3;ring++){var rr=radius-ring*13;if(rr<=0)continue;ctx.beginPath();ctx.arc(r.x,r.y,rr,0,Math.PI*2);ctx.strokeStyle='rgba(231,249,255,'+(fade*(0.54-ring*0.12))+')';ctx.lineWidth=ring===0?2.2:1.25;ctx.shadowColor='rgba(144,215,255,'+(fade*.8)+')';ctx.shadowBlur=12*fade;ctx.stroke();}});ctx.shadowBlur=0;requestAnimationFrame(draw);}
-    requestAnimationFrame(draw);
-  };
-})();
-</script>
 <script type="module">
 try{
-  let THREE;
-  try{THREE=await import("./three.module.js");}
-  catch(localModuleError){THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");}
+  const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
   const canvas=document.getElementById("water");
   const photoLayer=document.querySelector(".ink-scene");
   const isMobile=innerWidth<768;
-  const renderer=new THREE.WebGLRenderer({canvas,antialias:!isMobile,alpha:true});
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:!isMobile});
   renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.5:2));
   renderer.setSize(innerWidth,innerHeight);
-  renderer.setClearColor(0x0a2440,0);
+  renderer.setClearColor(0x0a2440);
 
   const scene=new THREE.Scene();
   const CAMZ=isMobile?42:35;
@@ -2875,36 +2912,23 @@ try{
     envMapIntensity:1.6,
   });
   scene.add(new THREE.Mesh(geo,mat));
-  const mouse={x:0,y:0},last={x:0,y:0};let ripples=[];
-  const toWorld=(cx,cy)=>[(cx/innerWidth*2-1)*halfW(),-(cy/innerHeight*2-1)*halfH];
-  addEventListener("mousemove",e=>{[mouse.x,mouse.y]=toWorld(e.clientX,e.clientY)},{passive:true});
-  addEventListener("touchmove",e=>{if(e.touches[0])[mouse.x,mouse.y]=toWorld(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
-  addEventListener("touchstart",e=>{if(e.touches[0])[mouse.x,mouse.y]=toWorld(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
-  addEventListener("pointerdown",e=>{if(e.pointerType==="touch"||e.button!==0)return;[mouse.x,mouse.y]=toWorld(e.clientX,e.clientY);last.x=mouse.x;last.y=mouse.y;const t=clock.getElapsedTime();ripples.push({x:mouse.x,y:mouse.y,t,s:1.6});if(ripples.length>30)ripples.shift();},{passive:true});
+  photoLayer.style.visibility="hidden";
+
+  /* 水面保持自主起伏，不再读取鼠标或触摸位置 */
 
   const clock=new THREE.Clock();
-  let waterStopped=false,firstFrame=false;
-  function stopWater(error){if(waterStopped)return;waterStopped=true;if(window.__activateWaterFallback)window.__activateWaterFallback(error);else{photoLayer.style.visibility="visible";canvas.style.display="none";}}
-  function animate(){
-    if(waterStopped)return;
-    try{
-      const t=clock.getElapsedTime();
-      const spd=Math.hypot(mouse.x-last.x,mouse.y-last.y);
-      const lastDrop=ripples.length?ripples[ripples.length-1].t:0;
-      if(spd>.07&&t-lastDrop>.05){ripples.push({x:mouse.x,y:mouse.y,t,s:Math.min(Math.max(spd*.6,.45),2)});if(ripples.length>30)ripples.shift();}
-      last.x=mouse.x;last.y=mouse.y;ripples=ripples.filter(r=>t-r.t<3);
-      for(let i=0;i<pos.count;i++){
-        const x=pos.getX(i),y=pos.getY(i);
-        let z=Math.sin(x*.1+t*.5)*1.6+Math.cos(y*.15+t*.7)*1.6+Math.sin(x*.28-t*.8)*.3+Math.cos(y*.22+t*.6)*.3;
-        for(const r of ripples){const age=t-r.t,front=age*15,dx=x-r.x,dy=y-r.y,dist=Math.hypot(dx,dy),off=dist-front;if(dist<front+10)z+=Math.cos(off*1.2)*Math.exp(-Math.abs(off)*.15)*Math.max(0,1-age/3)*r.s*(isMobile?2.4:2.9);}
-        const dc=Math.hypot(x-mouse.x,y-mouse.y);if(dc<4)z-=(1-dc/4);pos.setZ(i,z);
-      }
-      pos.needsUpdate=true;geo.computeVertexNormals();renderer.render(scene,cam);
-      if(!firstFrame){firstFrame=true;photoLayer.style.visibility="hidden";}
-      requestAnimationFrame(animate);
-    }catch(error){stopWater(error);}
-  }
-  animate();
+  (function animate(){
+    requestAnimationFrame(animate);
+    const t=clock.getElapsedTime();
+    for(let i=0;i<pos.count;i++){
+      const x=pos.getX(i),y=pos.getY(i);
+      const z=Math.sin(x*.1+t*.5)*1.6+Math.cos(y*.15+t*.7)*1.6
+             +Math.sin(x*.28-t*.8)*.3+Math.cos(y*.22+t*.6)*.3;
+      pos.setZ(i,z);
+    }
+    pos.needsUpdate=true;geo.computeVertexNormals();
+    renderer.render(scene,cam);
+  })();
   addEventListener("resize",()=>{
     cam.aspect=innerWidth/innerHeight;
     cam.updateProjectionMatrix();
@@ -2912,18 +2936,11 @@ try{
     fitBackgroundToView();
   });
 }catch(e){
-  if(window.__activateWaterFallback)window.__activateWaterFallback(e);
-  else{
-    const photoLayer=document.querySelector(".ink-scene");
-    const canvas=document.getElementById("water");
-    if(photoLayer)photoLayer.style.visibility="visible";
-    if(canvas)canvas.style.display="none";
-  }
+  const canvas=document.getElementById("water");
+  if(canvas)canvas.style.display="none";
 }
 </script>
 <style id="replica-water-layer">
-/* 3D 失败时保留背景，并用轻量 Canvas 绘制可交互涟漪 */
-#waterFallback{position:fixed;inset:0;z-index:2;display:none;pointer-events:none;background:transparent}
 /* 背景图成为水面纹理；波纹画布与正文分层 */
 #water{
   z-index:1;
@@ -2936,6 +2953,104 @@ try{
 .hero3d .name-row h2,.hero3d .name-row h2 span,.hero3d .quote,.hero3d .scroll-hint{color:rgba(255,255,255,.92)!important;text-shadow:0 1px 8px rgba(0,12,28,.55);}
 .section-left-label,.section-cn-num,.section-cn-name{color:#000!important;text-shadow:none!important;}
 #profile .profile-desc{color:#000!important;text-shadow:none!important;}
+</style>
+<style id="white-type-theme">
+/* 全站白字；配合深色玻璃面板保持对比度 */
+@media screen{
+  html body :is(*,#profile .ptag:hover),
+  html body :is(*,#profile .ptag:hover)::before,
+  html body :is(*,#profile .ptag:hover)::after{
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+  }
+  .side{background:rgba(5,24,42,.78);border-right-color:rgba(235,248,255,.2)}
+  .snav .tip{background:rgba(5,24,42,.96);border-color:rgba(235,248,255,.22)}
+  .mtop .brand,.mtop .burger{background:rgba(5,24,42,.82);border-color:rgba(235,248,255,.22)}
+  .drawer{background:rgba(5,24,42,.97);border-left-color:rgba(235,248,255,.22)}
+  .card,.contact-tile{
+    background:linear-gradient(135deg,rgba(5,23,40,.84),rgba(8,39,62,.78));
+    border-color:rgba(235,248,255,.22);
+    box-shadow:0 16px 50px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.08);
+  }
+  .card:hover,.contact-tile:hover{
+    background:linear-gradient(135deg,rgba(5,23,40,.94),rgba(8,39,62,.9));
+    border-color:rgba(235,248,255,.36);
+  }
+  .badge-line,.chip,.proj-stack span,#profile .badge-line,#profile .chip{
+    background:rgba(255,255,255,.08)!important;
+    border-color:rgba(235,248,255,.28)!important;
+  }
+  #profile .ptag{background:rgba(5,24,42,.72);border-color:rgba(235,248,255,.26)}
+  #profile .ptag:hover{background:rgba(8,39,62,.92)}
+  .c3>div,.c3>div:hover{background:rgba(255,255,255,.08)}
+  .qr-box{background:rgba(5,24,42,.96);border-color:rgba(235,248,255,.24)}
+  .loader{background:rgba(5,24,42,.98)}
+}
+</style>
+
+<style id="directory-original-text-color">
+/* 目录导航恢复为原来的白色文字 */
+body .side-nav *:not(#__codex_black_text_a):not(#__codex_black_text_b),
+body .drawer *:not(#__codex_black_text_a):not(#__codex_black_text_b),
+body .side-nav *:not(#__codex_black_text_a):not(#__codex_black_text_b)::before,
+body .side-nav *:not(#__codex_black_text_a):not(#__codex_black_text_b)::after,
+body .drawer *:not(#__codex_black_text_a):not(#__codex_black_text_b)::before,
+body .drawer *:not(#__codex_black_text_a):not(#__codex_black_text_b)::after,
+body .drawer *:not(#__codex_black_text_a):not(#__codex_black_text_b)::placeholder,
+body .drawer *:not(#__codex_black_text_a):not(#__codex_black_text_b)::marker,
+body .drawer *:not(#__codex_black_text_a):not(#__codex_black_text_b)::selection{
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+</style>
+
+<style id="directory-color-states">
+/* 目录常态白字；悬停和当前区域对应项为朱砂红 */
+body .side-nav *:not(#__codex_black_text_a):not(#__codex_black_text_b),
+body .drawer *:not(#__codex_black_text_a):not(#__codex_black_text_b){
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+body .side-nav .snav:hover:not(#__codex_black_text_a):not(#__codex_black_text_b),
+body .side-nav .snav.active:not(#__codex_black_text_a):not(#__codex_black_text_b),
+body .side-nav .snav:hover:not(#__codex_black_text_a):not(#__codex_black_text_b) .tip,
+body .side-nav .snav.active:not(#__codex_black_text_a):not(#__codex_black_text_b) .tip,
+body .drawer .drawer-links a:hover:not(#__codex_black_text_a):not(#__codex_black_text_b),
+body .drawer .drawer-links a.active:not(#__codex_black_text_a):not(#__codex_black_text_b),
+body .drawer .drawer-links a:hover:not(#__codex_black_text_a):not(#__codex_black_text_b) .no,
+body .drawer .drawer-links a.active:not(#__codex_black_text_a):not(#__codex_black_text_b) .no,
+body .drawer .drawer-links a:hover:not(#__codex_black_text_a):not(#__codex_black_text_b) .drawer-label,
+body .drawer .drawer-links a.active:not(#__codex_black_text_a):not(#__codex_black_text_b) .drawer-label{
+  color:var(--cinnabar) !important;
+  -webkit-text-fill-color:var(--cinnabar) !important;
+}
+</style>
+
+<style id="mobile-header-controls-white">
+/* 顶部菜单按钮和姓名按钮使用白字/白色图标 */
+body .mtop .brand:not(#__codex_black_text_a):not(#__codex_black_text_b),
+body .mtop .brand:not(#__codex_black_text_a):not(#__codex_black_text_b) *,
+body .mtop .burger:not(#__codex_black_text_a):not(#__codex_black_text_b),
+body .mtop .burger:not(#__codex_black_text_a):not(#__codex_black_text_b) *{
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+</style>
+
+<style id="loader-opaque-and-progress">
+/* 载入界面使用不透明的网站深蓝底，恢复高对比度进度显示 */
+body .loader:not(#__codex_black_text_a):not(#__codex_black_text_b){
+  background:#05182a !important;color:#fff !important;
+}
+body .loader .loader-pct:not(#__codex_black_text_a):not(#__codex_black_text_b){
+  color:#fff !important;-webkit-text-fill-color:#fff !important;
+}
+body .loader .loader-bar:not(#__codex_black_text_a):not(#__codex_black_text_b){
+  background:rgba(255,255,255,.18) !important;
+}
+body .loader .loader-bar i:not(#__codex_black_text_a):not(#__codex_black_text_b){
+  background:rgba(255,255,255,.9) !important;
+}
 </style>
 </body>
 </html>
